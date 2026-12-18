@@ -19,8 +19,8 @@ services:
         value: INFO
       - key: CORS_ORIGINS
         value: https://theoriginproject.vercel.app
-      # Session-mode pooler (IPv4 + DDL-safe for init_db). Transaction
-      # mode (6543) would break schema creation; direct db.* is IPv6-only.
+      # Neon PostgreSQL connection string (include ?sslmode=require).
+      # Schema is created/updated automatically on startup via init_db().
       - key: DATABASE_URL
         sync: false
       - key: SUPABASE_URL
