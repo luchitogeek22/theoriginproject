@@ -30,7 +30,7 @@ SAFE_REQUEST_ID = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 BODY_TOO_LARGE = "Request body too large (limit 1 MB)."
 
 _hits: dict[str, list[float]] = defaultdict(list)
-_state = {"last_sweep": 0.0}
+_state = {"last_sweep": float("-inf")}
 
 
 @asynccontextmanager

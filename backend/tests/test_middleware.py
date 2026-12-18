@@ -88,7 +88,7 @@ def test_forwarded_for_is_ignored_when_no_proxy_is_trusted(client, monkeypatch):
 
 def test_idle_windows_are_purged(client):
     main._hits["stale-client"] = [time.monotonic() - 120]
-    main._state["last_sweep"] = 0.0
+    main._state["last_sweep"] = time.monotonic() - 120
     assert _get(client, ip="10.0.4.1").status_code == 200
     assert "stale-client" not in main._hits
 
