@@ -16,25 +16,40 @@ export function useDataSources() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
-  const refresh = async () => {
+  const refresh = async (attempt = 0, isCancelled?: () => boolean): Promise<void> => {
     setLoading(true);
     setError("");
     try {
       const res = await api.dataSources();
+      if (isCancelled?.()) return;
       setSources(res.sources);
       setNote(res.archive_note);
       setCollections(res.collections ?? null);
+      setLoading(false);
     } catch (e) {
+      if (isCancelled?.()) return;
+      // Render free-tier cold starts can take ~50-60s; retry automatically on initial wake-up.
+      const retryDelaysMs = [5000, 10000, 15000];
+      if (isCancelled && attempt < retryDelaysMs.length) {
+        await new Promise((resolve) => setTimeout(resolve, retryDelaysMs[attempt]));
+        if (!isCancelled()) {
+          return refresh(attempt + 1, isCancelled);
+        }
+        return;
+      }
       setError(errorText(e, t("error")));
       setSources(null);
       setCollections(null);
-    } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    void refresh();
+    let cancelled = false;
+    void refresh(0, () => cancelled);
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return { sources, note, collections, error, loading, refresh };

@@ -34,10 +34,14 @@ def _build_engine():
     if url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
     else:
-        # Neon and other serverless Postgres providers close idle connections;
-        # pre-ping and periodic recycling prevent stale-connection OperationalErrors.
+        # Neon and other serverless Postgres providers close idle connections and scale to zero;
+        # bounded pooling, connect timeout, pre-ping, and recycling keep wake-ups clean.
         kwargs["pool_pre_ping"] = True
         kwargs["pool_recycle"] = 300
+        kwargs["pool_size"] = 5
+        kwargs["max_overflow"] = 5
+        kwargs["pool_timeout"] = 30
+        kwargs["connect_args"] = {"connect_timeout": 10}
     return create_engine(url, **kwargs)
 
 

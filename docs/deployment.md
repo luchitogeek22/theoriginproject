@@ -51,39 +51,37 @@ vía variables de entorno del compose.
 
 ## Producción (cloud)
 
-Stack actual: backend en Render, frontend en Vercel, Postgres/Auth en
-Supabase. El pipeline [deploy.yml](../.github/workflows/deploy.yml)
-despliega frontend + base de datos tras cada CI verde en `main`; el
-backend se despliega una vez vía Blueprint y luego auto-despliega con
-cada push a `main` (comportamiento por defecto de Render).
+Stack actual: backend en **Render** (`https://origin-backend-up33.onrender.com`),
+frontend en **Vercel** (`https://theoriginproject.vercel.app`) y PostgreSQL 16 en
+**Neon**. El pipeline [deploy.yml](../.github/workflows/deploy.yml) despliega el
+frontend y verifica conectividad con Neon tras cada CI verde en `main`; el
+backend se despliega vía Blueprint ([render.yaml](../render.yaml)) y luego
+auto-despliega con cada push a `main`.
 
-### 1. Backend en Render (solo la primera vez, desde el dashboard)
+### 1. Base de datos en Neon + Backend en Render
 
-1. Render Dashboard > New > Blueprint > repositorio
+1. En **Neon Console** (`console.neon.tech`), crear el proyecto `theoriginproject`
+   (PostgreSQL 16, región `aws-us-east-1`) y copiar la cadena de conexión pooled
+   con `?sslmode=require`.
+2. Render Dashboard > New > Blueprint > repositorio
    `luchitogeek22/theoriginproject` (usa [render.yaml](../render.yaml)).
-2. Completar los secretos (`sync: false`):
-   - `DATABASE_URL`: pooler Supabase en **session mode** (puerto 5432),
-     formato `postgresql://postgres.<ref>:<password>@aws-0-us-east-1.pooler.supabase.com:5432/postgres`.
-     El modo transacción (6543) rompe la creación de esquema y el host
-     directo `db.*` es solo IPv6. Si la contraseña tiene caracteres
-     especiales, codificarla para URL.
-   - `SUPABASE_URL`, `SUPABASE_ANON_KEY`: Dashboard Supabase > Settings > API.
-   - `SUPABASE_JWT_SECRET`: misma página, solo backend, secreto.
-3. Deploy. Las tablas se crean solas en el primer arranque (`init_db`
-   + migración ligera de columnas); no hay carpeta `supabase/migrations`.
-4. Verificar: `https://<servicio>.onrender.com/api/v1/health` responde
+3. Completar las variables secretas (`sync: false`):
+   - `DATABASE_URL`: cadena de conexión de **Neon**
+     (`postgresql://<user>:<password>@ep-<endpoint>-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require`).
+     `app/database.py` activa `pool_pre_ping=True` y `pool_recycle=300` para
+     manejar el escalado a cero de Neon sin errores de conexión cerrada.
+   - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_JWT_SECRET`: opcionales
+     (vacías = modo anónimo sin login; completas = protección de escritura con JWT).
+4. Deploy. Las tablas se crean y actualizan solas en el arranque (`init_db`).
+5. Verificar: `https://origin-backend-up33.onrender.com/api/v1/health` responde
    `{"status":"ok","version":"1.0.0","environment":"production","database":"ok"}`
    (503 con `"status":"degraded"` si la base no responde).
-5. En el primer despliegue, registrar un log temporal del encabezado
-   `X-Forwarded-For` recibido y confirmar que la plataforma añade la IP del
-   cliente como último valor; si no, ajustar `TRUSTED_PROXY_HOPS`.
 
 ### 2. Conectar el frontend (Vercel) al backend
 
-1. Vercel Dashboard > proyecto > Settings > Environment Variables:
-   `NEXT_PUBLIC_API_URL=https://<servicio>.onrender.com` (Production).
-2. Redeploy desde el dashboard (o cualquier push a `main`: el pipeline
-   hace `vercel pull` + build + deploy con la nueva variable).
+1. Vercel Dashboard (o `vercel env add NEXT_PUBLIC_API_URL`) > Environment Variables:
+   `NEXT_PUBLIC_API_URL=https://origin-backend-up33.onrender.com` (Production y Preview).
+2. Redeploy en producción (`npx vercel deploy --prod` o push a `main`).
 3. Si el dominio Vercel real difiere de
    `https://theoriginproject.vercel.app`, actualizar `CORS_ORIGINS` en
    [render.yaml](../render.yaml) y re-desplegar el backend.

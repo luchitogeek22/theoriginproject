@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 
 const I18N = fileURLToPath(new URL("../../i18n/", import.meta.url));
@@ -18,7 +18,7 @@ for (const name of ["config", "paths"]) {
   });
   writeFileSync(join(out, `${name}.mjs`), outputText.replace(/from "\.\/config"/g, 'from "./config.mjs"'));
 }
-const { routeOf } = await import(join(out, "paths.mjs"));
+const { routeOf } = await import(pathToFileURL(join(out, "paths.mjs")).href);
 
 const journal = [
   ["/journal", "en"],

@@ -35,7 +35,12 @@ def test_symlink_escaping_the_root_is_rejected(tmp_path):
     outside.mkdir()
     (outside / "secret.txt").write_bytes(b"top secret")
     link = os.path.join(store.storage_root(), "escape")
-    os.symlink(outside, link)
+    try:
+        os.symlink(outside, link)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("symlinks require Developer Mode or elevated privileges on Windows")
+        raise
     try:
         with pytest.raises(ValueError):
             store.storage_get("escape/secret.txt")
