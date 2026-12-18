@@ -430,14 +430,25 @@ def test_ping_timeout_serves_the_last_known_status(fresh_ping, monkeypatch):
     assert "last known" in degraded["detail"].lower()
 
 
-def test_ping_failure_without_known_status_reports_unreachable(fresh_ping):
+def test_ping_timeout_without_known_status_enters_backup_cache_mode(fresh_ping):
     def down(request):
         raise httpx.ReadTimeout("The read operation timed out")
 
     result = make_gateway(Counter(down)).ping()
+    assert result["reachable"] is True
+    assert result["latency_ms"] is None
+    assert "backup/cache mode" in result["detail"].lower()
+    assert "timed out" in result["detail"].lower()
+
+
+def test_ping_unexpected_failure_without_known_status_reports_unreachable(fresh_ping):
+    def broken(request):
+        raise RuntimeError("transport crashed")
+
+    result = make_gateway(Counter(broken)).ping()
     assert result["reachable"] is False
     assert result["latency_ms"] is None
-    assert "timed out" in result["detail"].lower()
+    assert "transport crashed" in result["detail"].lower()
 
 
 def test_ping_failure_is_cached_briefly(fresh_ping, monkeypatch):
