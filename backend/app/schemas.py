@@ -294,6 +294,54 @@ class NeossatCoverage(BaseModel):
     collection_url: str
 
 
+class MissionInstrument(BaseModel):
+    name: str
+    count: int
+    public_count: int
+    exclusive_count: int
+    products: dict[str, int]
+    filters: list[str]
+    first_date: str | None
+    last_date: str | None
+    exposure_hours: float
+    wave_min_nm: float | None
+    wave_max_nm: float | None
+
+
+class MissionObservation(BaseModel):
+    obs_id: str
+    instrument: str
+    filters: str
+    target: str
+    date: str | None
+    exposure_s: float | None
+    product: str
+    program: str
+    public: bool
+    release_date: str | None
+    preview_url: str | None
+
+
+class MissionCoverage(BaseModel):
+    mission: str
+    error: bool = False
+    count: int
+    public_count: int
+    exclusive_count: int
+    first_date: str | None
+    last_date: str | None
+    by_instrument: list[MissionInstrument]
+    recent: list[MissionObservation]
+
+
+class MissionsResponse(BaseModel):
+    archive: str
+    radius_deg: float
+    truncated: bool
+    missions: list[MissionCoverage]
+    archive_url: str
+
+
 class ReferenceStar(BaseModel):
     name: str
     ra_deg: float

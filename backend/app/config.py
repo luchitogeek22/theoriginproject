@@ -1,4 +1,4 @@
-"""Central application configuration (environment-driven)."""
+﻿"""Central application configuration (environment-driven)."""
 
 from functools import lru_cache
 
@@ -64,6 +64,8 @@ class Settings(BaseSettings):
     max_queued_jobs: int = 20
     detection_min_pixels: int = 2
     catalog_timeout_seconds: float = 25.0
+    # MAST cone searches over crowded HST fields can take a while; kept below Render's 100 s request limit.
+    mast_timeout_seconds: float = 85.0
     # CSA NEOSSat archive (CADC TAP, CAOM2); resolved from ivo://cadc.nrc.ca/argus on 2026-11-13.
     cadc_tap_url: str = "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus"
     wise_ibe_url: str = "https://irsa.ipac.caltech.edu/ibe"

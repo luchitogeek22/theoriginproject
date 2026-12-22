@@ -124,5 +124,171 @@
     "none": "NEOSSat nunca apuntó a menos de {radius}° de esta posición.",
     "context": "NEOSSat es el telescopio óptico de la Agencia Espacial Canadiense para asteroides y basura espacial. Solo observa los campos a los que se apunta, así que sus imágenes son épocas extra independientes, no cuadros de SPHEREx.",
     "open": "Abrir la colección NEOSSat en CADC"
+  },
+  "missionsPanel": {
+    "intro": "Hubble, Webb y Roman no compiten con SPHEREx: cada uno responde una pregunta distinta. Elige un objetivo, desliza la regla de longitud de onda o abre un telescopio para ver qué observó realmente en esta posición.",
+    "goalTitle": "¿Qué quieres hacer?",
+    "goalHint": "Elige un objetivo para ver qué telescopio está hecho para eso.",
+    "scoreLabel": "{score, plural, =0 {No puede hacerlo} =1 {Posible pero limitado} =2 {Lo hace bien} other {Hecho para esto}}",
+    "goalHere": {
+      "sphere": "Observa todo el cielo (mira la secuencia de arriba)",
+      "count": "{count, plural, =0 {Sin observaciones aquí} one {# observación aquí} other {# observaciones aquí}}",
+      "error": "El archivo no respondió para este telescopio",
+      "loading": "Consultando el archivo…"
+    },
+    "goals": {
+      "sharp": {
+        "label": "Ver detalle fino",
+        "why": "La nitidez depende del tamaño del espejo y de la longitud de onda. Webb (6,5 m, infrarrojo) resuelve el detalle más fino en el infrarrojo; Hubble es el más nítido en luz visible y ultravioleta; los píxeles de SPHEREx miden 6,2 segundos de arco, así que no separa vecinos cercanos."
+      },
+      "wide": {
+        "label": "Mapear un área grande",
+        "why": "SPHEREx mapea todo el cielo. Roman ve unas 100 veces más cielo por imagen que la cámara infrarroja de Hubble. Hubble y Webb miran un parche pequeño cada vez."
+      },
+      "cold": {
+        "label": "Estudiar objetos fríos o con polvo",
+        "why": "Los objetos fríos, como las enanas marrones, y el polvo brillan en el infrarrojo medio. Solo Webb llega a 28 µm; SPHEREx llega a 5 µm; Hubble se queda en 2,5 µm."
+      },
+      "uv": {
+        "label": "Mirar en ultravioleta",
+        "why": "Solo Hubble observa el ultravioleta (hasta 115 nm). Webb, Roman y SPHEREx empiezan en luz roja o infrarroja."
+      },
+      "spectrum": {
+        "label": "Medir un espectro",
+        "why": "NIRSpec y MIRI de Webb dan espectros infrarrojos detallados de objetos individuales; STIS y COS de Hubble lo hacen en ultravioleta y luz visible; SPHEREx da un espectro grueso de 102 colores de cada fuente del cielo; los espectros de Roman vienen de modos de sondeo sin rendija."
+      },
+      "history": {
+        "label": "Viajar al pasado",
+        "why": "Hubble tiene imágenes desde 1990, así que puede mostrar cómo se movió o cambió una fuente en tres décadas. Webb (ciencia desde 2022) y SPHEREx (2025) solo cubren años recientes, y los datos de Roman aún no son públicos."
+      }
+    },
+    "rulerTitle": "¿Qué luz puede ver cada telescopio?",
+    "rulerSlider": "Longitud de onda",
+    "rulerCovered": "En esta longitud de onda: {missions}",
+    "rulerNone": "Ninguno de estos telescopios observa esta longitud de onda.",
+    "rulerBand": {
+      "uv": "Ultravioleta: estrellas jóvenes calientes y gas alrededor de las galaxias. La atmósfera terrestre lo bloquea, así que solo lo ven los telescopios espaciales.",
+      "visible": "Luz visible: lo que ve el ojo; estrellas y gas brillante.",
+      "nearIr": "Infrarrojo cercano: atraviesa el polvo y llega a galaxias muy lejanas, con corrimiento al rojo.",
+      "midIr": "Infrarrojo medio: polvo frío y objetos fríos como enanas marrones y planetas gigantes."
+    },
+    "detailTitle": "Un telescopio en detalle y lo que vio aquí",
+    "missions": {
+      "SPHEREX": {
+        "name": "SPHEREx",
+        "short": "SPHEREx"
+      },
+      "HST": {
+        "name": "Hubble (HST)",
+        "short": "Hubble",
+        "summary": "Hubble mira el cielo desde 1990 desde la órbita baja terrestre. Ve ultravioleta, luz visible e infrarrojo cercano con imágenes muy nítidas, y tiene el archivo más largo de cualquier telescopio espacial.",
+        "good": {
+          "1": "Imágenes nítidas en ultravioleta y visible; es el único de los cuatro que observa en ultravioleta.",
+          "2": "Seguir una estrella o galaxia durante décadas: su archivo empieza en 1990.",
+          "3": "Espectros ultravioleta y visibles de fuentes puntuales débiles (COS y STIS)."
+        },
+        "bad": {
+          "1": "El polvo frío y los objetos que brillan más allá de 2,5 µm le son invisibles.",
+          "2": "Cada imagen cubre un parche diminuto (unos pocos minutos de arco), así que no puede rastrear el cielo.",
+          "3": "El tiempo de observación es escaso: solo fotografió campos que alguien propuso, así que la mayoría de las posiciones nunca se observaron."
+        },
+        "vsSphere": "Frente a SPHEREx: más de 100 veces más nítido, pero solo donde apuntó; SPHEREx cubre todo el cielo en 102 colores infrarrojos."
+      },
+      "JWST": {
+        "name": "Webb (JWST)",
+        "short": "Webb",
+        "summary": "Webb orbita el punto L2 Sol–Tierra, a 1,5 millones de km, y observa luz infrarroja de 0,6 a 28 µm con un espejo de 6,5 m, el más grande en el espacio.",
+        "good": {
+          "1": "Las galaxias más lejanas y débiles, y los objetos fríos, en el infrarrojo.",
+          "2": "Espectros infrarrojos detallados: NIRSpec para muchos objetos a la vez, MIRI más allá de 5 µm.",
+          "3": "Regiones ocultas por el polvo: el infrarrojo atraviesa nubes que bloquean la luz visible."
+        },
+        "bad": {
+          "1": "Sin ultravioleta y con poca luz visible: empieza en 0,6 µm (naranja-rojo).",
+          "2": "Campo de visión diminuto por instrumento y pocos campos observados; no hay imágenes antiguas, la ciencia empezó en 2022.",
+          "3": "Gran parte de sus datos es de acceso exclusivo: se hacen públicos solo tras un periodo propietario, normalmente de 12 meses."
+        },
+        "vsSphere": "Frente a SPHEREx: recoge mucha más luz y ve detalle mucho más fino, pero solo en campos pequeños elegidos, mientras SPHEREx mapea todas las direcciones de 0,75 a 5 µm."
+      },
+      "ROMAN": {
+        "name": "Roman",
+        "short": "Roman",
+        "summary": "Roman es un telescopio infrarrojo de sondeo de 2,4 m, diseñado para ver unas 100 veces más cielo que la cámara infrarroja de Hubble en una sola imagen, con una nitidez similar a la de Hubble. Su lanzamiento está previsto a más tardar en mayo de 2027.",
+        "good": {
+          "1": "Sondeos amplios y profundos: energía oscura, millones de galaxias y muchas estrellas a la vez.",
+          "2": "Exoplanetas descubiertos por microlentes y estrellas hacia el centro de la galaxia.",
+          "3": "Espectros de baja resolución de muchos objetos a la vez, con un prisma y un grisma."
+        },
+        "bad": {
+          "1": "Sin ultravioleta y nada más allá de 2,3 µm: sin infrarrojo medio.",
+          "2": "No es un espectrógrafo para objetos individuales: sin espectros de alta resolución.",
+          "3": "Sin observaciones públicas hasta que se lance, empiece las operaciones científicas y publique datos."
+        },
+        "vsSphere": "Frente a SPHEREx: ambos rastrean el cielo en el infrarrojo cercano, pero Roman es unas 50 veces más nítido (0,11 frente a 6,2 segundos de arco) y mucho más profundo, sobre áreas menores y con menos colores."
+      }
+    },
+    "goodFor": "Sirve para",
+    "notFor": "No sirve para",
+    "hereTitle": "Lo que observó en esta posición",
+    "loading": "Consultando el archivo (MAST). Los campos muy poblados pueden tardar hasta un minuto…",
+    "error": "No se pudo contactar a MAST (el archivo de Hubble, Webb y Roman). La secuencia de SPHEREx no se ve afectada.",
+    "missionError": "El archivo no respondió para este telescopio; inténtalo de nuevo en un momento.",
+    "none": "Sin observaciones científicas a menos de {radius}° de esta posición.",
+    "romanNote": "Roman aún no tiene datos científicos públicos en el archivo.",
+    "found": "{count, plural, one {# observación} other {# observaciones}} a menos de {radius}°, de {first} a {last}.",
+    "rights": "{open} están abiertas a todos; {held} siguen en su periodo de acceso exclusivo.",
+    "instrumentsLabel": "Instrumentos usados aquí (elige uno para ver el detalle)",
+    "previewAlt": "Vista previa de la observación {id}",
+    "exposure": "{minutes} min de exposición",
+    "public": "Pública",
+    "held": "Acceso exclusivo hasta {date}",
+    "noneForInstrument": "Ninguna de las últimas observaciones usó este instrumento; abre MAST para ver la lista completa.",
+    "radiusLabel": "Radio de búsqueda",
+    "openMast": "Abrir esta posición en MAST",
+    "truncated": "Un campo muy poblado: solo se leyeron las primeras 3000 filas del archivo por telescopio, así que los conteos son un mínimo.",
+    "compareTitle": "Lado a lado",
+    "compare": {
+      "metric": "Característica",
+      "aperture": "Espejo",
+      "range": "Luz que ve",
+      "sharpness": "Nitidez (menor es más fino)",
+      "field": "Cielo por imagen",
+      "launch": "Lanzamiento",
+      "planned": "previsto {year}",
+      "orbit": "Órbita",
+      "archive": "Archivo"
+    },
+    "orbits": {
+      "leo": "Órbita baja terrestre",
+      "l2": "L2 Sol–Tierra (1,5 millones de km)",
+      "geosync": "Geosíncrona"
+    },
+    "compareNote": "Cifras publicadas y redondeadas. La nitidez es el tamaño típico del detalle más pequeño de una imagen. El cielo por imagen es aproximado.",
+    "products": {
+      "image": "imágenes",
+      "spectrum": "espectros",
+      "cube": "cubos",
+      "timeseries": "series temporales",
+      "measurements": "mediciones"
+    },
+    "instruments": {
+      "generic": "Una cámara o un espectrógrafo de este telescopio.",
+      "ACS": "Advanced Camera for Surveys: imágenes amplias y nítidas en luz visible; el caballo de batalla de los campos profundos.",
+      "WFC3": "Wide Field Camera 3: imágenes en ultravioleta y visible (UVIS) y en infrarrojo cercano (IR) en un solo instrumento.",
+      "STIS": "Space Telescope Imaging Spectrograph: espectros ultravioleta y visibles, e imágenes con coronógrafo.",
+      "COS": "Cosmic Origins Spectrograph: espectros ultravioleta de fuentes puntuales débiles; revela el gas entre galaxias.",
+      "WFPC2": "Wide Field and Planetary Camera 2: la cámara principal de Hubble de 1993 a 2009, así que guarda muchas de las imágenes más antiguas de un campo.",
+      "NICMOS": "Near Infrared Camera and Multi-Object Spectrometer: la primera cámara infrarroja de Hubble, ya fuera de servicio.",
+      "NIRCAM": "Near Infrared Camera: imágenes nítidas en infrarrojo cercano (0,6–5 µm) y sensor de frente de onda de Webb.",
+      "NIRSPEC": "Near Infrared Spectrograph: espectros infrarrojos de muchos objetos a la vez, o de todo un parche de cielo.",
+      "MIRI": "Mid-Infrared Instrument: el único instrumento de Webb más allá de 5 µm, para polvo frío y objetos fríos.",
+      "NIRISS": "Near Infrared Imager and Slitless Spectrograph: espectros sin rendija e imágenes, especializado en tránsitos de exoplanetas.",
+      "WFI": "Wide Field Instrument: la cámara de gran campo de Roman, con un prisma y un grisma para espectros."
+    },
+    "instrumentRange": "Longitudes de onda usadas aquí: {range}",
+    "instrumentNoRange": "El archivo no informa el rango de longitudes de onda.",
+    "instrumentProducts": "Productos: {products}",
+    "instrumentFilters": "Filtros usados: {filters}",
+    "instrumentTime": "{hours} horas de exposición, de {first} a {last}."
   }
 }

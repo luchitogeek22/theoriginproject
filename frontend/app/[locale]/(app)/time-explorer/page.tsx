@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
@@ -30,6 +30,7 @@ import { useResearch, useShowExtraPages } from "@/lib/store";
 import type { SequenceMode, SequenceRequest, SequenceResult } from "@/lib/types";
 import { useJob } from "@/lib/useJob";
 import NeossatPanel from "@/components/NeossatPanel";
+import MissionsPanel from "@/components/MissionsPanel";
 import SpectrumPanel from "@/components/SpectrumPanel";
 
 const AladinViewer = dynamic(() => import("@/components/AladinViewer"), {
@@ -66,6 +67,7 @@ function Explorer() {
   const [resolveError, setResolveError] = useState("");
   const [mapOpen, setMapOpen] = useState(false);
   const [neossatOpen, setNeossatOpen] = useState(false);
+  const [missionsOpen, setMissionsOpen] = useState(false);
   const [spectrumOpen, setSpectrumOpen] = useState(false);
 
   useEffect(() => {
@@ -358,6 +360,15 @@ function Explorer() {
             <summary className="cursor-pointer px-3 py-2 text-xs font-semibold text-mutedstar">{t("skyMap")}</summary>
             <section aria-label={t("skyMap")} className="h-[360px] overflow-hidden border-t border-line">
               {mapOpen && <AladinViewer ra={params.ra} dec={params.dec} fovArcmin={params.fov} marker={marker} />}
+            </section>
+          </details>
+          <details
+            className="rounded border border-line bg-deep/60"
+            onToggle={(e) => setMissionsOpen(e.currentTarget.open)}
+          >
+            <summary className="cursor-pointer px-3 py-2 text-xs font-semibold text-mutedstar">{t("missions")}</summary>
+            <section aria-label={t("missions")} className="border-t border-line">
+              {missionsOpen && <MissionsPanel ra={params.ra} dec={params.dec} />}
             </section>
           </details>
           <details

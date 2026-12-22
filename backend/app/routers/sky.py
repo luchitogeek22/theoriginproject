@@ -9,8 +9,8 @@ import os
 
 from fastapi import APIRouter, HTTPException, Query
 
-from app.schemas import NeossatCoverage, ReferenceStar
-from app.services import neossat
+from app.schemas import MissionsResponse, NeossatCoverage, ReferenceStar
+from app.services import mast, neossat
 from app.services.catalogs import CatalogUnavailable
 
 router = APIRouter()
@@ -37,3 +37,16 @@ def neossat_coverage(
         return NeossatCoverage(**neossat.neossat_coverage(ra, dec))
     except CatalogUnavailable as exc:
         raise HTTPException(status_code=503, detail="CADC (NEOSSat archive) could not be reached.") from exc
+
+
+@router.get("/sky/missions", response_model=MissionsResponse)
+def mission_coverage(
+    ra: float = Query(..., ge=0.0, lt=360.0),
+    dec: float = Query(..., ge=-90.0, le=90.0),
+    radius_deg: float = Query(0.05, ge=0.005, le=0.5),
+) -> MissionsResponse:
+    """Hubble, JWST and Roman observations (MAST) around this position, by instrument."""
+    try:
+        return MissionsResponse(**mast.mission_coverage(ra, dec, radius_deg))
+    except CatalogUnavailable as exc:
+        raise HTTPException(status_code=503, detail="MAST (Hubble, JWST, Roman archive) could not be reached.") from exc

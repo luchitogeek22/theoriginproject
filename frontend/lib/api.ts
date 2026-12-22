@@ -6,6 +6,7 @@ import type {
   DataCollections,
   DataSource,
   JobStatus,
+  MissionsResponse,
   NeossatCoverage,
   ReferenceStar,
   SearchResult,
@@ -162,6 +163,8 @@ export const api = {
     ),
   candidates: (limit = 100) => request<Candidate[]>(`/api/v1/candidates?limit=${limit}`),
   referenceStars: () => request<ReferenceStar[]>("/api/v1/sky/reference-stars"),
+  missionCoverage: (ra: number, dec: number, radiusDeg: number, init?: RequestInit) =>
+    request<MissionsResponse>(`/api/v1/sky/missions?ra=${ra}&dec=${dec}&radius_deg=${radiusDeg}`, init),
   neossatCoverage: (ra: number, dec: number) =>
     request<NeossatCoverage>(`/api/v1/sky/neossat?ra=${ra}&dec=${dec}`),
   saveResearch: (body: {

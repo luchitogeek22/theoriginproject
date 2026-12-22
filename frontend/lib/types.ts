@@ -337,6 +337,54 @@ export interface NeossatCoverage {
   collection_url: string;
 }
 
+export interface MissionInstrument {
+  name: string;
+  count: number;
+  public_count: number;
+  exclusive_count: number;
+  products: Record<string, number>;
+  filters: string[];
+  first_date: string | null;
+  last_date: string | null;
+  exposure_hours: number;
+  wave_min_nm: number | null;
+  wave_max_nm: number | null;
+}
+
+export interface MissionObservation {
+  obs_id: string;
+  instrument: string;
+  filters: string;
+  target: string;
+  date: string | null;
+  exposure_s: number | null;
+  product: string;
+  program: string;
+  public: boolean;
+  release_date: string | null;
+  preview_url: string | null;
+}
+
+export interface MissionCoverage {
+  mission: "HST" | "JWST" | "ROMAN";
+  error: boolean;
+  count: number;
+  public_count: number;
+  exclusive_count: number;
+  first_date: string | null;
+  last_date: string | null;
+  by_instrument: MissionInstrument[];
+  recent: MissionObservation[];
+}
+
+export interface MissionsResponse {
+  archive: string;
+  radius_deg: number;
+  truncated: boolean;
+  missions: MissionCoverage[];
+  archive_url: string;
+}
+
 export interface ReferenceStar {
   name: string;
   ra_deg: number;

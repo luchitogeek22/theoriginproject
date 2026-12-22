@@ -124,5 +124,171 @@
     "none": "NEOSSat never pointed within {radius}° of this position.",
     "context": "NEOSSat is the Canadian Space Agency's optical telescope for asteroids and space debris. It only observes the fields it is aimed at, so its images are independent extra epochs, not SPHEREx frames.",
     "open": "Open the NEOSSat collection at CADC"
+  },
+  "missionsPanel": {
+    "intro": "Hubble, Webb and Roman are not rivals of SPHEREx: each one answers a different question. Pick a goal, slide along the wavelength ruler, or open a telescope to see what it actually observed at this position.",
+    "goalTitle": "What do you want to do?",
+    "goalHint": "Choose a goal to see which telescope is built for it.",
+    "scoreLabel": "{score, plural, =0 {Cannot do it} =1 {Possible but limited} =2 {Good at it} other {Built for it}}",
+    "goalHere": {
+      "sphere": "Observes the whole sky (see the sequence above)",
+      "count": "{count, plural, =0 {No observations here} one {# observation here} other {# observations here}}",
+      "error": "The archive did not answer for this telescope",
+      "loading": "Checking the archive…"
+    },
+    "goals": {
+      "sharp": {
+        "label": "See fine detail",
+        "why": "Sharpness depends on mirror size and wavelength. Webb (6.5 m, infrared) resolves the finest detail in the infrared; Hubble is sharpest in visible and ultraviolet light; SPHEREx pixels are 6.2 arcseconds wide, so it cannot separate close neighbours."
+      },
+      "wide": {
+        "label": "Map a large area",
+        "why": "SPHEREx maps the whole sky. Roman sees about 100 times more sky per picture than Hubble's infrared camera. Hubble and Webb look at one small patch at a time."
+      },
+      "cold": {
+        "label": "Study cold or dusty objects",
+        "why": "Cool objects such as brown dwarfs, and dust, glow in the mid-infrared. Only Webb reaches 28 µm; SPHEREx reaches 5 µm; Hubble stops at 2.5 µm."
+      },
+      "uv": {
+        "label": "Look in ultraviolet",
+        "why": "Only Hubble observes the ultraviolet (down to 115 nm). Webb, Roman and SPHEREx all start at red or infrared light."
+      },
+      "spectrum": {
+        "label": "Measure a spectrum",
+        "why": "Webb's NIRSpec and MIRI give detailed infrared spectra of single objects; Hubble's STIS and COS do it in ultraviolet and visible light; SPHEREx gives a coarse 102-colour spectrum of every source in the sky; Roman's spectra come from slitless survey modes."
+      },
+      "history": {
+        "label": "Go back in time",
+        "why": "Hubble has images since 1990, so it can show how a source moved or changed over three decades. Webb (science since 2022) and SPHEREx (2025) only cover recent years, and Roman data are not public yet."
+      }
+    },
+    "rulerTitle": "Which light can each telescope see?",
+    "rulerSlider": "Wavelength",
+    "rulerCovered": "At this wavelength: {missions}",
+    "rulerNone": "None of these telescopes observes this wavelength.",
+    "rulerBand": {
+      "uv": "Ultraviolet: hot young stars and gas around galaxies. Earth's atmosphere blocks it, so only space telescopes can see it.",
+      "visible": "Visible light: what the eye sees; stars and glowing gas.",
+      "nearIr": "Near infrared: sees through dust and reaches very distant, redshifted galaxies.",
+      "midIr": "Mid infrared: cool dust and cold objects such as brown dwarfs and giant planets."
+    },
+    "detailTitle": "A telescope in detail, and what it saw here",
+    "missions": {
+      "SPHEREX": {
+        "name": "SPHEREx",
+        "short": "SPHEREx"
+      },
+      "HST": {
+        "name": "Hubble (HST)",
+        "short": "Hubble",
+        "summary": "Hubble has looked at the sky since 1990 from low Earth orbit. It sees ultraviolet, visible and near-infrared light in very sharp images, and has the longest archive of any space telescope.",
+        "good": {
+          "1": "Sharp ultraviolet and visible images; the only one of the four that observes in the ultraviolet.",
+          "2": "Following a star or galaxy for decades: its archive begins in 1990.",
+          "3": "Ultraviolet and visible spectra of faint point sources (COS and STIS)."
+        },
+        "bad": {
+          "1": "Cold dust and objects that glow beyond 2.5 µm are invisible to it.",
+          "2": "Each picture covers a tiny patch (a few arcminutes across), so it cannot survey the sky.",
+          "3": "Observing time is scarce: it only imaged fields that someone proposed, so most positions were never observed."
+        },
+        "vsSphere": "Compared with SPHEREx: over 100 times sharper, but only where it was pointed; SPHEREx covers the whole sky in 102 infrared colours."
+      },
+      "JWST": {
+        "name": "Webb (JWST)",
+        "short": "Webb",
+        "summary": "Webb orbits the Sun–Earth L2 point, 1.5 million km away, and observes infrared light from 0.6 to 28 µm with a 6.5 m mirror, the largest in space.",
+        "good": {
+          "1": "The most distant and faintest galaxies, and cool objects, in the infrared.",
+          "2": "Detailed infrared spectra: NIRSpec for many objects at once, MIRI beyond 5 µm.",
+          "3": "Regions hidden by dust: infrared passes through clouds that block visible light."
+        },
+        "bad": {
+          "1": "No ultraviolet and little visible light: it starts at 0.6 µm (orange-red).",
+          "2": "A tiny field of view per instrument and few fields observed; there are no old images, science began in 2022.",
+          "3": "Much of its data is exclusive access: it becomes public only after a proprietary period, usually 12 months."
+        },
+        "vsSphere": "Compared with SPHEREx: it collects far more light and sees much finer detail, but only in small chosen fields, while SPHEREx maps every direction from 0.75 to 5 µm."
+      },
+      "ROMAN": {
+        "name": "Roman",
+        "short": "Roman",
+        "summary": "Roman is a 2.4 m infrared survey telescope designed to see about 100 times more sky than Hubble's infrared camera in one picture, with Hubble-like sharpness. Its launch is planned for no later than May 2027.",
+        "good": {
+          "1": "Wide, deep surveys: dark energy, millions of galaxies and many stars at once.",
+          "2": "Exoplanets found by microlensing and stars toward the centre of the galaxy.",
+          "3": "Low-resolution spectra of many objects at once, with a prism and a grism."
+        },
+        "bad": {
+          "1": "No ultraviolet and nothing beyond 2.3 µm: no mid-infrared.",
+          "2": "Not a spectrograph for single objects: no high-resolution spectra.",
+          "3": "No public observations until it has launched, started science operations and released data."
+        },
+        "vsSphere": "Compared with SPHEREx: both survey the sky in the near infrared, but Roman is about 50 times sharper (0.11 vs 6.2 arcseconds) and far deeper, over smaller areas and with fewer colours."
+      }
+    },
+    "goodFor": "Good for",
+    "notFor": "Not for",
+    "hereTitle": "What it observed at this position",
+    "loading": "Asking the archive (MAST). Crowded fields can take up to a minute…",
+    "error": "MAST (the Hubble, Webb and Roman archive) could not be reached. The SPHEREx sequence is not affected.",
+    "missionError": "The archive did not answer for this telescope; try again in a moment.",
+    "none": "No science observations within {radius}° of this position.",
+    "romanNote": "Roman has no public science data in the archive yet.",
+    "found": "{count, plural, one {# observation} other {# observations}} within {radius}°, from {first} to {last}.",
+    "rights": "{open} are open to everyone; {held} are still in their exclusive-access period.",
+    "instrumentsLabel": "Instruments used here (select one for detail)",
+    "previewAlt": "Preview of observation {id}",
+    "exposure": "{minutes} min exposure",
+    "public": "Public",
+    "held": "Exclusive access until {date}",
+    "noneForInstrument": "None of the latest observations used this instrument; open MAST for the full list.",
+    "radiusLabel": "Search radius",
+    "openMast": "Open this position in MAST",
+    "truncated": "A very crowded field: only the first 3000 archive rows per telescope were read, so counts are a lower bound.",
+    "compareTitle": "Side by side",
+    "compare": {
+      "metric": "Feature",
+      "aperture": "Mirror",
+      "range": "Light it sees",
+      "sharpness": "Sharpness (smaller is finer)",
+      "field": "Sky per picture",
+      "launch": "Launch",
+      "planned": "planned {year}",
+      "orbit": "Orbit",
+      "archive": "Archive"
+    },
+    "orbits": {
+      "leo": "Low Earth orbit",
+      "l2": "Sun–Earth L2 (1.5 million km)",
+      "geosync": "Geosynchronous"
+    },
+    "compareNote": "Rounded published figures. Sharpness is the typical size of the smallest detail in an image. Sky per picture is approximate.",
+    "products": {
+      "image": "images",
+      "spectrum": "spectra",
+      "cube": "cubes",
+      "timeseries": "time series",
+      "measurements": "measurements"
+    },
+    "instruments": {
+      "generic": "A camera or spectrograph on this telescope.",
+      "ACS": "Advanced Camera for Surveys: wide, sharp visible-light imaging; the workhorse for deep fields.",
+      "WFC3": "Wide Field Camera 3: ultraviolet and visible (UVIS) plus near-infrared (IR) imaging in one instrument.",
+      "STIS": "Space Telescope Imaging Spectrograph: ultraviolet and visible spectra, and coronagraphic imaging.",
+      "COS": "Cosmic Origins Spectrograph: ultraviolet spectra of faint point sources; reveals gas between galaxies.",
+      "WFPC2": "Wide Field and Planetary Camera 2: Hubble's main camera from 1993 to 2009, so it holds many of the oldest images of a field.",
+      "NICMOS": "Near Infrared Camera and Multi-Object Spectrometer: Hubble's first infrared camera, no longer in service.",
+      "NIRCAM": "Near Infrared Camera: sharp near-infrared images (0.6–5 µm) and Webb's wavefront sensor.",
+      "NIRSPEC": "Near Infrared Spectrograph: infrared spectra of many objects at once, or of a whole patch of sky.",
+      "MIRI": "Mid-Infrared Instrument: the only Webb instrument beyond 5 µm, for cool dust and cold objects.",
+      "NIRISS": "Near Infrared Imager and Slitless Spectrograph: slitless spectra and imaging, specialised in exoplanet transits.",
+      "WFI": "Wide Field Instrument: Roman's large-area camera, with a prism and a grism for spectra."
+    },
+    "instrumentRange": "Wavelengths used here: {range}",
+    "instrumentNoRange": "Wavelength range not reported by the archive.",
+    "instrumentProducts": "Products: {products}",
+    "instrumentFilters": "Filters used: {filters}",
+    "instrumentTime": "{hours} hours of exposure, from {first} to {last}."
   }
 }

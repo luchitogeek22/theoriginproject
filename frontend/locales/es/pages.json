@@ -84,7 +84,8 @@
     "shiftStack": "Apilado y búsqueda de un Planeta X (avanzado)",
     "manualCompare": "Comparación manual A/B y análisis diferencial (avanzado)",
     "loadingExplorer": "Cargando el explorador temporal…",
-    "spectrum": "Espectro (todos los detectores)"
+    "spectrum": "Espectro (todos los detectores)",
+    "missions": "Otras misiones: Hubble, Webb y Roman (MAST)"
   },
   "spectralLabPage": {
     "title": "Laboratorio espectral",
