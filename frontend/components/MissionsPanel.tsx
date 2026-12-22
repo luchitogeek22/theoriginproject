@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { api } from "@/lib/api";
+import { MirrorScaleChart, TelescopeArt } from "@/components/MissionGraphics";
 import {
   ARCHIVE_MISSIONS,
   GOALS,
@@ -75,6 +76,42 @@ export default function MissionsPanel({ ra, dec }: { ra: number; dec: number }) 
   return (
     <div className="space-y-5 p-3 text-xs text-mutedstar" data-testid="missions-panel">
       <p>{t("intro")}</p>
+
+      {/* Interactive telescope gallery */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="missions-gallery">
+        {MISSIONS.map((m) => {
+          const isSelected = selected === m.key;
+          const found = coverageOf(m.key);
+          return (
+            <button
+              key={m.key}
+              type="button"
+              onClick={() => m.key !== "SPHEREX" && setSelected(m.key)}
+              aria-pressed={m.key !== "SPHEREX" ? isSelected : undefined}
+              className={`group flex flex-col overflow-hidden rounded-lg border text-left transition-colors ${
+                isSelected ? `${m.color.border} bg-panel` : "border-line bg-abyss/50 hover:border-mutedstar"
+              } ${m.key === "SPHEREX" ? "cursor-default" : "cursor-pointer"}`}
+            >
+              <TelescopeArt mission={m.key} className="h-20 w-full transition-transform duration-200 group-hover:scale-[1.03]" />
+              <div className="space-y-0.5 p-2 pt-1">
+                <div className="flex items-center justify-between gap-1">
+                  <span className={`font-semibold ${m.color.text}`}>{t(`missions.${m.key}.short`)}</span>
+                  <span className="font-mono text-[10px] text-starlight">{`${m.apertureM} m`}</span>
+                </div>
+                <p className="truncate text-[10px] text-mutedstar">
+                  {m.key === "SPHEREX"
+                    ? `${formatWavelength(m.waveMinNm)}–${formatWavelength(m.waveMaxNm)}`
+                    : found
+                      ? found.error
+                        ? t("goalHere.error")
+                        : t("goalHere.count", { count: found.count })
+                      : t("goalHere.loading")}
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
 
       {/* 1. What do you want to do? */}
       <section aria-labelledby="missions-goal" className="space-y-2">
@@ -197,6 +234,19 @@ export default function MissionsPanel({ ra, dec }: { ra: number; dec: number }) 
       {/* 4. Side by side */}
       <section aria-labelledby="missions-compare" className="space-y-2">
         <h3 id="missions-compare" className="font-semibold text-starlight">{t("compareTitle")}</h3>
+        <MirrorScaleChart
+          missions={MISSIONS}
+          selected={selected}
+          labels={{
+            SPHEREX: t("missions.SPHEREX.short"),
+            HST: t("missions.HST.short"),
+            JWST: t("missions.JWST.short"),
+            ROMAN: t("missions.ROMAN.short"),
+          }}
+          onSelect={(key) => {
+            if (key !== "SPHEREX") setSelected(key);
+          }}
+        />
         <div className="overflow-x-auto">
           <table className="w-full min-w-[34rem] border-collapse text-left" data-testid="missions-compare">
             <thead>
@@ -258,7 +308,10 @@ function MissionDetail({
 
   return (
     <div className={`space-y-3 rounded border ${profile.color.border} bg-deep/60 p-3`} role="tabpanel" data-testid={`mission-${mission}`}>
-      <p className="text-starlight">{t(`missions.${mission}.summary`)}</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <TelescopeArt mission={mission} className="h-24 w-44 shrink-0 rounded-lg border border-line/70 bg-abyss/60" />
+        <p className="text-starlight">{t(`missions.${mission}.summary`)}</p>
+      </div>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-4">
         {[
           [t("compare.aperture"), `${profile.apertureM} m`],
