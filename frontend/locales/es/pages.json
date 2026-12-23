@@ -40,7 +40,20 @@
     "startInvestigation": "Iniciar investigación temporal ({count})",
     "compareHint": "Con 2+ observaciones podrás comparar épocas.",
     "viewSphere": "Esfera celeste",
-    "viewCosmic": "Sistema Solar y Galaxias 3D"
+    "viewCosmic": "Sistema Solar y Galaxias 3D",
+    "tabMissions": "Misiones",
+    "tabCandidates": "Candidatos",
+    "tabJournal": "Diario",
+    "candidatesLoading": "Cargando candidatos…",
+    "candidatesError": "No se pudieron cargar los candidatos desde el servicio científico.",
+    "candidatesEmpty": "Aún no hay candidatos registrados. Analiza una secuencia en el Explorador temporal para llenarla.",
+    "candidatesOpenAll": "Abrir vista completa de candidatos",
+    "missionsNoTarget": "Selecciona o busca un objetivo para consultar la cobertura de Hubble, Webb y Roman en MAST.",
+    "journalEmpty": "Sin objetivo activo aún. Busca un objeto para empezar a registrar evidencia.",
+    "journalSummary": "{selected} observaciones · {cutouts} recortes · {candidates} candidatos",
+    "journalOpenFull": "Abrir diario de investigación",
+    "openExplorer": "Abrir explorador temporal",
+    "openSpectral": "Abrir laboratorio espectral"
   },
   "timeExplorerPage": {
     "loadingMap": "Cargando mapa del cielo…",

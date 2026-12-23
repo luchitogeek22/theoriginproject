@@ -40,7 +40,20 @@
     "startInvestigation": "Start time investigation ({count})",
     "compareHint": "With 2+ observations you can compare epochs.",
     "viewSphere": "Celestial sphere",
-    "viewCosmic": "Solar System & Galaxies 3D"
+    "viewCosmic": "Solar System & Galaxies 3D",
+    "tabMissions": "Missions",
+    "tabCandidates": "Candidates",
+    "tabJournal": "Journal",
+    "candidatesLoading": "Loading candidates…",
+    "candidatesError": "Could not load candidates from the science service.",
+    "candidatesEmpty": "No recorded candidates yet. Analyze a sequence in Time Explorer to populate this list.",
+    "candidatesOpenAll": "Open full candidates view",
+    "missionsNoTarget": "Select or search a target to query Hubble, Webb and Roman coverage from MAST.",
+    "journalEmpty": "No active target yet. Search an object to start recording evidence.",
+    "journalSummary": "{selected} observations · {cutouts} cutouts · {candidates} candidates",
+    "journalOpenFull": "Open research journal",
+    "openExplorer": "Open time explorer",
+    "openSpectral": "Open spectral lab"
   },
   "timeExplorerPage": {
     "loadingMap": "Loading sky map…",
