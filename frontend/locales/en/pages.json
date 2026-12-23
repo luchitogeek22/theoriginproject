@@ -56,7 +56,30 @@
     "openSpectral": "Open spectral lab",
     "viewSolar": "Solar System",
     "viewGalaxy": "Galaxies",
-    "quickTargets": "Quick targets (cached)"
+    "quickTargets": "Quick targets (cached)",
+    "tabSpectrum": "Spectrum",
+    "spectrumNoTarget": "Search or pick a star first to see its rainbow of infrared light.",
+    "saveJournal": "Save to my journal",
+    "journalSaving": "Saving…",
+    "journalSaved": "Saved! Your discovery is now stored in the journal.",
+    "journalError": "Could not save right now. Try again in a moment.",
+    "closeOverlay": "Back to 3D sky",
+    "timeOverlayTitle": "Time movie · {name}",
+    "kidTips": {
+      "results": "Pick a star below to watch a real space movie of how it moves or blinks!",
+      "missions": "Compare 4 giant space telescopes and see what each one spotted here.",
+      "spectrum": "A spectrum splits light into invisible rainbow colors to tell if a star is hot or cold.",
+      "candidates": "Signals our science engine flagged as interesting to double-check.",
+      "copilot": "Ask questions about the star or space mission you are looking at.",
+      "journal": "Save what you discovered so you can remember it or share it later."
+    },
+    "quickBlurbs": {
+      "barnard": "Fastest moving star in the sky",
+      "epsilon": "Two brown dwarfs orbiting a star",
+      "wise": "The coldest known brown dwarf",
+      "rw": "Young star that flickers in brightness",
+      "r_draconis": "Giant star that pulses like a heartbeat"
+    }
   },
   "timeExplorerPage": {
     "loadingMap": "Loading sky map…",

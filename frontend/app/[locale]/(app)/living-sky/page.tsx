@@ -1,16 +1,18 @@
 "use client";
 
-/** LIVING SKY — unified 3D + celestial sphere explorer with non-duplicated side modules. */
+/** LIVING SKY — all-in-one, kid-friendly interactive observatory without leaving the 3D universe. */
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import {
   ChevronRight,
   Loader2,
   PanelRightClose,
   PanelRightOpen,
+  Save,
   Search,
+  X,
 } from "lucide-react";
 import SkyView from "@/components/SkyView";
 import SearchBar from "@/components/SearchBar";
@@ -24,24 +26,34 @@ import type { Candidate, Observation } from "@/lib/types";
 
 const CosmicScope3D = dynamic(() => import("@/components/CosmicScope3D"), { ssr: false });
 const MissionsPanel = dynamic(() => import("@/components/MissionsPanel"), { ssr: false });
+const SpectrumPanel = dynamic(() => import("@/components/SpectrumPanel"), { ssr: false });
 
-type SideTab = "results" | "missions" | "candidates" | "copilot" | "journal";
+type SideTab = "results" | "missions" | "spectrum" | "candidates" | "copilot" | "journal";
 type CanvasMode = "sphere" | "solar" | "galaxy";
 
-const QUICK_TARGETS = [
-  { name: "Barnard's Star", ra: 269.452077, dec: 4.693365, mode: "motion" },
-  { name: "Epsilon Indi B", ra: 331.044147, dec: -56.782844, mode: "motion" },
-  { name: "WISE 0855", ra: 133.818908, dec: -7.247048, mode: "motion" },
-  { name: "RW Aurigae", ra: 76.956526, dec: 30.401438, mode: "brightness" },
-  { name: "R Draconis", ra: 248.167611, dec: 66.754979, mode: "brightness" },
+interface OverlayTarget {
+  name: string;
+  ra: number;
+  dec: number;
+  mode: string;
+}
+
+const QUICK_TARGETS: (OverlayTarget & { blurbKey: "barnard" | "epsilon" | "wise" | "rw" | "r_draconis" })[] = [
+  { name: "Barnard's Star", ra: 269.452077, dec: 4.693365, mode: "motion", blurbKey: "barnard" },
+  { name: "Epsilon Indi B", ra: 331.044147, dec: -56.782844, mode: "motion", blurbKey: "epsilon" },
+  { name: "WISE 0855", ra: 133.818908, dec: -7.247048, mode: "motion", blurbKey: "wise" },
+  { name: "RW Aurigae", ra: 76.956526, dec: 30.401438, mode: "brightness", blurbKey: "rw" },
+  { name: "R Draconis", ra: 248.167611, dec: 66.754979, mode: "brightness", blurbKey: "r_draconis" },
 ];
 
 export default function LivingSky() {
   const t = useTranslations("livingSkyPage");
+  const locale = useLocale();
   const format = useFormatter();
   const errorText = useErrorText();
   const router = useRouter();
   const { mode, target, search, setSearch, selected, cutouts, candidates: sessionCandidates, toggleSelected, requestFocus } = useResearch();
+
   const [radius, setRadius] = useState(12);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -49,11 +61,17 @@ export default function LivingSky() {
   const [panelOpen, setPanelOpen] = useState(true);
   const [tab, setTab] = useState<SideTab>("results");
   const [canvasMode, setCanvasMode] = useState<CanvasMode>("sphere");
+  const [overlayTarget, setOverlayTarget] = useState<OverlayTarget | null>(null);
 
   // Inline candidates loader (only fetches when the Candidates tab is opened).
   const [apiCandidates, setApiCandidates] = useState<Candidate[] | null>(null);
   const [candLoading, setCandLoading] = useState(false);
   const [candError, setCandError] = useState("");
+
+  // Inline journal save state.
+  const [savingJournal, setSavingJournal] = useState(false);
+  const [journalMsg, setJournalMsg] = useState("");
+  const [journalIsError, setJournalIsError] = useState(false);
 
   useEffect(() => {
     if (tab !== "candidates") return;
@@ -88,11 +106,39 @@ export default function LivingSky() {
     }
   };
 
+  const handleSaveJournal = async () => {
+    if (!target || savingJournal) return;
+    setSavingJournal(true);
+    setJournalMsg("");
+    setJournalIsError(false);
+    try {
+      await api.saveResearch({
+        title: `${target.name} — Living Sky`,
+        target_name: target.name,
+        ra_deg: target.ra_deg,
+        dec_deg: target.dec_deg,
+        payload: {
+          selected_observations: selected.map((o) => o.obs_id),
+          cutouts: cutouts.length,
+          candidates: sessionCandidates.length,
+          source: "living-sky",
+        },
+      });
+      setJournalMsg(t("journalSaved"));
+    } catch {
+      setJournalIsError(true);
+      setJournalMsg(t("journalError"));
+    } finally {
+      setSavingJournal(false);
+    }
+  };
+
   const observations = search?.items ?? [];
 
   const tabs: { id: SideTab; label: string }[] = [
     { id: "results", label: t("tabResults") },
     { id: "missions", label: t("tabMissions") },
+    { id: "spectrum", label: t("tabSpectrum") },
     { id: "candidates", label: t("tabCandidates") },
     { id: "copilot", label: t("tabCopilot") },
     { id: "journal", label: t("tabJournal") },
@@ -112,6 +158,15 @@ export default function LivingSky() {
     </button>
   );
 
+  const kidTip = (
+    <p className="mb-2.5 rounded-lg border border-pulse/30 bg-pulse/10 px-2.5 py-1.5 text-[11px] leading-snug text-starlight/95">
+      {t(`kidTips.${tab}`)}
+    </p>
+  );
+
+  const activeRa = overlayTarget?.ra ?? target?.ra_deg ?? null;
+  const activeDec = overlayTarget?.dec ?? target?.dec_deg ?? null;
+
   return (
     <div className="flex h-full">
       <div className="relative min-w-0 flex-1">
@@ -121,6 +176,7 @@ export default function LivingSky() {
           <CosmicScope3D
             scale={canvasMode}
             onScaleChange={(next) => setCanvasMode(next)}
+            onOpenTarget={(tgt) => setOverlayTarget(tgt)}
           />
         )}
 
@@ -130,10 +186,34 @@ export default function LivingSky() {
           {modeBtn("solar", t("viewSolar"))}
           {modeBtn("galaxy", t("viewGalaxy"))}
         </div>
+
+        {/* All-in-one floating Time Explorer overlay (stays inside Living Sky over the 3D universe) */}
+        {overlayTarget && (
+          <div className="absolute inset-3 z-30 flex flex-col overflow-hidden rounded-xl border border-pulse/50 bg-abyss/95 shadow-2xl backdrop-blur">
+            <div className="flex items-center justify-between border-b border-line bg-deep px-3 py-2">
+              <p className="text-xs font-semibold text-starlight">
+                {t("timeOverlayTitle", { name: overlayTarget.name })}
+              </p>
+              <button
+                type="button"
+                onClick={() => setOverlayTarget(null)}
+                className="flex items-center gap-1 rounded border border-line px-2 py-1 text-[11px] text-starlight hover:border-pulse"
+              >
+                <X size={13} />
+                {t("closeOverlay")}
+              </button>
+            </div>
+            <iframe
+              title={overlayTarget.name}
+              src={`/${locale}/time-explorer?ra=${overlayTarget.ra.toFixed(6)}&dec=${overlayTarget.dec.toFixed(6)}&fov=6&mode=${overlayTarget.mode}&name=${encodeURIComponent(overlayTarget.name)}&embed=1`}
+              className="h-full w-full flex-1 border-0 bg-abyss"
+            />
+          </div>
+        )}
       </div>
 
       {panelOpen ? (
-        <aside className="flex w-[340px] shrink-0 flex-col border-l border-line bg-deep/80 lg:w-[390px]">
+        <aside className="flex w-[340px] shrink-0 flex-col border-l border-line bg-deep/80 lg:w-[400px]">
           <div className="flex items-center justify-between gap-1 border-b border-line px-2 py-2">
             <div className="flex flex-wrap gap-1 text-[11px]">
               {tabs.map((item) => (
@@ -156,16 +236,18 @@ export default function LivingSky() {
 
           {tab === "copilot" && (
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto p-3">
+              {kidTip}
               <CopilotPanel />
             </div>
           )}
 
           {tab === "missions" && (
-            <div className="scroll-thin min-h-0 flex-1 overflow-y-auto p-1">
-              {target ? (
-                <MissionsPanel ra={target.ra_deg} dec={target.dec_deg} compact />
+            <div className="scroll-thin min-h-0 flex-1 overflow-y-auto p-2">
+              <div className="px-1">{kidTip}</div>
+              {activeRa !== null && activeDec !== null ? (
+                <MissionsPanel ra={activeRa} dec={activeDec} compact />
               ) : (
-                <div className="space-y-2 p-3 text-xs text-mutedstar">
+                <div className="space-y-2 p-2 text-xs text-mutedstar">
                   <SearchBar compact />
                   <p>{t("missionsNoTarget")}</p>
                 </div>
@@ -173,8 +255,23 @@ export default function LivingSky() {
             </div>
           )}
 
+          {tab === "spectrum" && (
+            <div className="scroll-thin min-h-0 flex-1 overflow-y-auto p-3">
+              {kidTip}
+              {activeRa !== null && activeDec !== null ? (
+                <SpectrumPanel ra={activeRa} dec={activeDec} />
+              ) : (
+                <div className="space-y-2 text-xs text-mutedstar">
+                  <SearchBar compact />
+                  <p>{t("spectrumNoTarget")}</p>
+                </div>
+              )}
+            </div>
+          )}
+
           {tab === "candidates" && (
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto p-3 text-xs text-mutedstar">
+              {kidTip}
               {candLoading && <p>{t("candidatesLoading")}</p>}
               {candError && <p className="text-red-300">{candError}</p>}
               {!candLoading && !candError && apiCandidates && apiCandidates.length === 0 && (
@@ -205,6 +302,7 @@ export default function LivingSky() {
 
           {tab === "journal" && (
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto p-3 text-xs text-mutedstar">
+              {kidTip}
               {target ? (
                 <div className="space-y-2 rounded border border-line bg-panel/60 p-2.5">
                   <p className="font-semibold text-starlight">{target.name}</p>
@@ -218,31 +316,35 @@ export default function LivingSky() {
                       candidates: sessionCandidates.length,
                     })}
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => void handleSaveJournal()}
+                    disabled={savingJournal}
+                    className="flex w-full items-center justify-center gap-1.5 rounded bg-pulse px-2.5 py-1.5 text-[11px] font-semibold text-starlight hover:brightness-110 disabled:opacity-50"
+                  >
+                    {savingJournal ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />}
+                    {savingJournal ? t("journalSaving") : t("saveJournal")}
+                  </button>
+                  {journalMsg && (
+                    <p className={journalIsError ? "text-red-300" : "text-emerald-300"}>{journalMsg}</p>
+                  )}
                 </div>
               ) : (
                 <p>{t("journalEmpty")}</p>
               )}
-              <div className="mt-3 flex flex-col gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => router.push("/journal")}
-                  className="w-full rounded border border-line px-2 py-1.5 text-[11px] text-starlight hover:border-pulse"
-                >
-                  {t("journalOpenFull")}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => router.push("/spectral-lab")}
-                  className="w-full rounded border border-line px-2 py-1.5 text-[11px] text-starlight hover:border-pulse"
-                >
-                  {t("openSpectral")}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => router.push("/journal")}
+                className="mt-3 w-full rounded border border-line px-2 py-1.5 text-[11px] text-starlight hover:border-pulse"
+              >
+                {t("journalOpenFull")}
+              </button>
             </div>
           )}
 
           {tab === "results" && (
             <div className="scroll-thin min-h-0 flex-1 overflow-y-auto p-3">
+              {kidTip}
               <SearchBar compact />
               {target && (
                 <div className="mt-2 rounded border border-line bg-panel/60 p-2 text-[11px]">
@@ -313,17 +415,16 @@ export default function LivingSky() {
                     <button
                       key={qt.name}
                       type="button"
-                      onClick={() =>
-                        router.push(
-                          `/time-explorer?ra=${qt.ra.toFixed(6)}&dec=${qt.dec.toFixed(6)}&fov=6&mode=${qt.mode}&name=${encodeURIComponent(qt.name)}`,
-                        )
-                      }
-                      className="flex w-full items-center justify-between rounded border border-line bg-panel/40 px-2.5 py-2 text-left text-[11px] transition-colors hover:border-pulse"
+                      onClick={() => setOverlayTarget(qt)}
+                      className="flex w-full flex-col gap-0.5 rounded-lg border border-line bg-panel/45 px-2.5 py-2 text-left transition-colors hover:border-pulse"
                     >
-                      <span className="font-medium text-starlight">{qt.name}</span>
-                      <span className="font-mono text-[10px] text-mutedstar">
-                        {`${qt.ra.toFixed(2)}°, ${qt.dec.toFixed(2)}°`}
-                      </span>
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-starlight">{qt.name}</span>
+                        <span className="font-mono text-[10px] text-mutedstar">
+                          {`${qt.ra.toFixed(1)}°, ${qt.dec.toFixed(1)}°`}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-mutedstar">{t(`quickBlurbs.${qt.blurbKey}`)}</span>
                     </button>
                   ))}
                 </div>
@@ -381,8 +482,12 @@ export default function LivingSky() {
 
           <div className="border-t border-line p-2">
             <button
-              onClick={() => router.push("/time-explorer")}
-              disabled={selected.length === 0}
+              onClick={() =>
+                target
+                  ? setOverlayTarget({ name: target.name, ra: target.ra_deg, dec: target.dec_deg, mode: "motion" })
+                  : router.push("/time-explorer")
+              }
+              disabled={selected.length === 0 && !target}
               className="flex w-full items-center justify-center gap-1 rounded bg-pulse px-3 py-2 text-xs font-bold text-starlight hover:brightness-110 disabled:opacity-40"
             >
               {t("startInvestigation", { count: selected.length })} <ChevronRight size={14} />

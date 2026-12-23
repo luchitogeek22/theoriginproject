@@ -572,9 +572,11 @@ function GalaxyScene({
 export default function CosmicScope3D({
   scale: controlledScale,
   onScaleChange,
+  onOpenTarget,
 }: {
   scale?: CosmicScale;
   onScaleChange?: (next: CosmicScale) => void;
+  onOpenTarget?: (tgt: { name: string; ra: number; dec: number; mode: string }) => void;
 } = {}) {
   const t = useTranslations("cosmicScope");
   const router = useRouter();
@@ -651,6 +653,10 @@ export default function CosmicScope3D({
   };
 
   const openTarget = (tgt: (typeof SHOWCASE_TARGETS)[number]) => {
+    if (onOpenTarget) {
+      onOpenTarget(tgt);
+      return;
+    }
     const q = new URLSearchParams({
       ra: tgt.ra.toFixed(6),
       dec: tgt.dec.toFixed(6),

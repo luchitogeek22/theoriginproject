@@ -56,7 +56,30 @@
     "openSpectral": "Abrir laboratorio espectral",
     "viewSolar": "Sistema Solar",
     "viewGalaxy": "Galaxias",
-    "quickTargets": "Objetivos rápidos (precargados)"
+    "quickTargets": "Objetivos rápidos (precargados)",
+    "tabSpectrum": "Espectro",
+    "spectrumNoTarget": "Primero busca o elige una estrella para ver su arcoíris de luz infrarroja.",
+    "saveJournal": "Guardar en mi diario",
+    "journalSaving": "Guardando…",
+    "journalSaved": "¡Guardado! Tu descubrimiento ya quedó en el diario.",
+    "journalError": "No se pudo guardar ahora. Inténtalo en un momento.",
+    "closeOverlay": "Volver al cielo 3D",
+    "timeOverlayTitle": "Película del tiempo · {name}",
+    "kidTips": {
+      "results": "Elige una estrella para ver una película real de cómo se mueve o parpadea en el espacio.",
+      "missions": "Compara 4 telescopios espaciales gigantes y mira qué vio cada uno aquí.",
+      "spectrum": "Un espectro separa la luz en colores invisibles (como un arcoíris) para saber si un objeto es frío o caliente.",
+      "candidates": "Señales interesantes que el motor científico marcó para revisar con lupa.",
+      "copilot": "Haz preguntas sobre la estrella o la misión espacial que estás observando.",
+      "journal": "Guarda lo que descubriste para recordarlo o compartirlo después."
+    },
+    "quickBlurbs": {
+      "barnard": "La estrella que se mueve más rápido",
+      "epsilon": "Dos enanas marrones junto a una estrella",
+      "wise": "La enana marrón más fría conocida",
+      "rw": "Estrella joven que cambia de brillo",
+      "r_draconis": "Estrella gigante que late como un corazón"
+    }
   },
   "timeExplorerPage": {
     "loadingMap": "Cargando mapa del cielo…",
