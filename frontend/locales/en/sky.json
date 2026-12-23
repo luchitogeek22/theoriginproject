@@ -289,6 +289,17 @@
     "instrumentNoRange": "Wavelength range not reported by the archive.",
     "instrumentProducts": "Products: {products}",
     "instrumentFilters": "Filters used: {filters}",
-    "instrumentTime": "{hours} hours of exposure, from {first} to {last}."
+    "instrumentTime": "{hours} hours of exposure, from {first} to {last}.",
+    "scene3d": {
+      "modes": {
+        "inspect": "3D Telescope",
+        "mirrors": "Mirrors & FOV",
+        "orbits": "Orbits (LEO vs L2)"
+      },
+      "earth": "Earth",
+      "leo": "LEO",
+      "l2": "L2 (1.5M km)",
+      "hint": "Drag to rotate · Scroll to zoom"
+    }
   }
 }

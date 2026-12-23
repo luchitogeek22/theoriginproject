@@ -289,6 +289,17 @@
     "instrumentNoRange": "El archivo no informa el rango de longitudes de onda.",
     "instrumentProducts": "Productos: {products}",
     "instrumentFilters": "Filtros usados: {filters}",
-    "instrumentTime": "{hours} horas de exposición, de {first} a {last}."
+    "instrumentTime": "{hours} horas de exposición, de {first} a {last}.",
+    "scene3d": {
+      "modes": {
+        "inspect": "Telescopio 3D",
+        "mirrors": "Espejos y campo",
+        "orbits": "Órbitas (LEO vs L2)"
+      },
+      "earth": "Tierra",
+      "leo": "LEO",
+      "l2": "L2 (1,5M km)",
+      "hint": "Arrastra para rotar · Rueda para zoom"
+    }
   }
 }

@@ -1,9 +1,12 @@
 ﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { api } from "@/lib/api";
 import { MirrorScaleChart, TelescopeArt } from "@/components/MissionGraphics";
+
+const MissionsScene3D = dynamic(() => import("@/components/MissionsScene3D"), { ssr: false });
 import {
   ARCHIVE_MISSIONS,
   GOALS,
@@ -42,9 +45,15 @@ export default function MissionsPanel({ ra, dec }: { ra: number; dec: number }) 
   const [live, setLive] = useState<Live>({ kind: "loading" });
   const [radius, setRadius] = useState(0.05);
   const [selected, setSelected] = useState<MissionKey>("HST");
+  const [sceneSelected, setSceneSelected] = useState<MissionKey>("JWST");
   const [goal, setGoal] = useState<GoalKey | null>(null);
   const [slider, setSlider] = useState(Math.round(nmToFraction(1600) * SLIDER_STEPS));
   const [instrument, setInstrument] = useState<string | null>(null);
+
+  const pickMission = (key: MissionKey) => {
+    setSceneSelected(key);
+    if (key !== "SPHEREX") setSelected(key);
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -77,6 +86,9 @@ export default function MissionsPanel({ ra, dec }: { ra: number; dec: number }) 
     <div className="space-y-5 p-3 text-xs text-mutedstar" data-testid="missions-panel">
       <p>{t("intro")}</p>
 
+      {/* Interactive Three.js 3D view (Telescope Inspector + Mirrors & FOV + LEO/L2 Orbits) */}
+      <MissionsScene3D selected={sceneSelected} onSelect={pickMission} />
+
       {/* Interactive telescope gallery */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="missions-gallery">
         {MISSIONS.map((m) => {
@@ -86,7 +98,7 @@ export default function MissionsPanel({ ra, dec }: { ra: number; dec: number }) 
             <button
               key={m.key}
               type="button"
-              onClick={() => m.key !== "SPHEREX" && setSelected(m.key)}
+              onClick={() => pickMission(m.key)}
               aria-pressed={m.key !== "SPHEREX" ? isSelected : undefined}
               className={`group flex flex-col overflow-hidden rounded-lg border text-left transition-colors ${
                 isSelected ? `${m.color.border} bg-panel` : "border-line bg-abyss/50 hover:border-mutedstar"
