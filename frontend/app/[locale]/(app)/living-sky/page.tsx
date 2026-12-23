@@ -3,11 +3,14 @@
 /** LIVING SKY — celestial exploration wired to live archive queries. */
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { useFormatter, useTranslations } from "next-intl";
 import { ChevronRight, Loader2, PanelRightClose, PanelRightOpen, Search } from "lucide-react";
 import SkyView from "@/components/SkyView";
 import SearchBar from "@/components/SearchBar";
 import CopilotPanel from "@/components/CopilotPanel";
+
+const CosmicScope3D = dynamic(() => import("@/components/CosmicScope3D"), { ssr: false });
 import { useRouter } from "@/i18n/navigation";
 import { api } from "@/lib/api";
 import { mjdToDate } from "@/lib/coords";
@@ -27,6 +30,7 @@ export default function LivingSky() {
   const [detail, setDetail] = useState<Observation | null>(null);
   const [panelOpen, setPanelOpen] = useState(true);
   const [tab, setTab] = useState<"results" | "copilot">("results");
+  const [canvasMode, setCanvasMode] = useState<"sphere" | "cosmic">("sphere");
 
   const requery = async () => {
     if (!target || busy) return;
@@ -50,8 +54,34 @@ export default function LivingSky() {
 
   return (
     <div className="flex h-full">
-      <div className="min-w-0 flex-1">
-        <SkyView observations={observations} onSelectObservation={setDetail} />
+      <div className="relative min-w-0 flex-1">
+        {canvasMode === "sphere" ? (
+          <SkyView observations={observations} onSelectObservation={setDetail} />
+        ) : (
+          <CosmicScope3D />
+        )}
+        <div className="absolute left-3 top-3 z-20 flex gap-1 rounded-lg border border-line bg-abyss/85 p-1 backdrop-blur">
+          <button
+            type="button"
+            onClick={() => setCanvasMode("sphere")}
+            aria-pressed={canvasMode === "sphere"}
+            className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
+              canvasMode === "sphere" ? "bg-pulse text-starlight" : "text-mutedstar hover:text-starlight"
+            }`}
+          >
+            {t("viewSphere")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setCanvasMode("cosmic")}
+            aria-pressed={canvasMode === "cosmic"}
+            className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
+              canvasMode === "cosmic" ? "bg-pulse text-starlight" : "text-mutedstar hover:text-starlight"
+            }`}
+          >
+            {t("viewCosmic")}
+          </button>
+        </div>
       </div>
 
       {panelOpen ? (

@@ -301,5 +301,51 @@
       "l2": "L2 (1,5M km)",
       "hint": "Arrastra para rotar · Rueda para zoom"
     }
+  },
+  "cosmicScope": {
+    "scales": {
+      "solar": "Sistema Solar",
+      "galaxy": "Galaxias y Grupo Local"
+    },
+    "controls": {
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "slower": "Más lento",
+      "faster": "Más rápido"
+    },
+    "bodies": {
+      "sun": "Sol",
+      "mercury": "Mercurio",
+      "venus": "Venus",
+      "earth": "Tierra + LEO",
+      "mars": "Marte",
+      "jupiter": "Júpiter",
+      "saturn": "Saturno",
+      "uranus": "Urano",
+      "neptune": "Neptuno",
+      "l2Short": "L2 · Webb/Roman"
+    },
+    "galaxies": {
+      "milkyWay": "Vía Láctea",
+      "sunMarker": "Sistema Solar",
+      "m31": "Andrómeda (M31)",
+      "m33": "Triángulo (M33)",
+      "lmc": "Gran Nube de Magallanes",
+      "smc": "Pequeña Nube de Magallanes"
+    },
+    "info": {
+      "sun": "Sol: estrella central que ancla las órbitas planetarias y el punto L2.",
+      "mercury": "Mercurio: planeta rocoso más cercano al Sol.",
+      "venus": "Venus: atmósfera densa de CO₂, el planeta más brillante desde la Tierra.",
+      "earth": "Tierra: Hubble y SPHEREx orbitan en órbita baja terrestre (LEO).",
+      "mars": "Marte: cuarto planeta, superficie polvorienta de óxido de hierro.",
+      "jupiter": "Júpiter: el gigante gaseoso más grande del Sistema Solar.",
+      "saturn": "Saturno: gigante gaseoso con un extenso sistema de anillos.",
+      "uranus": "Urano: gigante de hielo inclinado casi de lado.",
+      "neptune": "Neptuno: el planeta mayor más lejano del Sistema Solar.",
+      "l2": "L2 Sol–Tierra (1,5M km): Webb (JWST) y Roman mantienen sus escudos hacia el Sol."
+    },
+    "galaxyHint": "Haz clic en un marcador cian para abrir su secuencia real de SPHEREx.",
+    "illustrativeBadge": "Escala comprimida ilustrativa"
   }
 }

@@ -301,5 +301,51 @@
       "l2": "L2 (1.5M km)",
       "hint": "Drag to rotate · Scroll to zoom"
     }
+  },
+  "cosmicScope": {
+    "scales": {
+      "solar": "Solar System",
+      "galaxy": "Galaxies & Local Group"
+    },
+    "controls": {
+      "play": "Play",
+      "pause": "Pause",
+      "slower": "Slower",
+      "faster": "Faster"
+    },
+    "bodies": {
+      "sun": "Sun",
+      "mercury": "Mercury",
+      "venus": "Venus",
+      "earth": "Earth + LEO",
+      "mars": "Mars",
+      "jupiter": "Jupiter",
+      "saturn": "Saturn",
+      "uranus": "Uranus",
+      "neptune": "Neptune",
+      "l2Short": "L2 · Webb/Roman"
+    },
+    "galaxies": {
+      "milkyWay": "Milky Way",
+      "sunMarker": "Solar System",
+      "m31": "Andromeda (M31)",
+      "m33": "Triangulum (M33)",
+      "lmc": "Large Magellanic Cloud",
+      "smc": "Small Magellanic Cloud"
+    },
+    "info": {
+      "sun": "Sun: central star anchoring the planets and L2 orbit.",
+      "mercury": "Mercury: closest rocky planet to the Sun.",
+      "venus": "Venus: dense CO₂ atmosphere, brightest planet from Earth.",
+      "earth": "Earth: Hubble & SPHEREx orbit in Low Earth Orbit (LEO).",
+      "mars": "Mars: fourth planet, dusty iron-oxide surface.",
+      "jupiter": "Jupiter: largest gas giant in the Solar System.",
+      "saturn": "Saturn: gas giant with extensive icy ring system.",
+      "uranus": "Uranus: ice giant tilted nearly on its side.",
+      "neptune": "Neptune: outermost known major planet.",
+      "l2": "Sun–Earth L2 (1.5M km): Webb (JWST) & Roman keep their shields toward the Sun."
+    },
+    "galaxyHint": "Click any cyan marker to open its real SPHEREx sequence.",
+    "illustrativeBadge": "Illustrative compressed scale"
   }
 }

@@ -38,7 +38,9 @@
     "detailMeta": "det {detector} · band {band} · {type}",
     "centerFootprint": "Center this footprint",
     "startInvestigation": "Start time investigation ({count})",
-    "compareHint": "With 2+ observations you can compare epochs."
+    "compareHint": "With 2+ observations you can compare epochs.",
+    "viewSphere": "Celestial sphere",
+    "viewCosmic": "Solar System & Galaxies 3D"
   },
   "timeExplorerPage": {
     "loadingMap": "Loading sky map…",

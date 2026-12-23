@@ -38,7 +38,9 @@
     "detailMeta": "det {detector} · banda {band} · {type}",
     "centerFootprint": "Centrar esta huella",
     "startInvestigation": "Iniciar investigación temporal ({count})",
-    "compareHint": "Con 2+ observaciones podrás comparar épocas."
+    "compareHint": "Con 2+ observaciones podrás comparar épocas.",
+    "viewSphere": "Esfera celeste",
+    "viewCosmic": "Sistema Solar y Galaxias 3D"
   },
   "timeExplorerPage": {
     "loadingMap": "Cargando mapa del cielo…",
