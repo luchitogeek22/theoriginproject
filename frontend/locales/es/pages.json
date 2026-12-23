@@ -53,7 +53,10 @@
     "journalSummary": "{selected} observaciones · {cutouts} recortes · {candidates} candidatos",
     "journalOpenFull": "Abrir diario de investigación",
     "openExplorer": "Abrir explorador temporal",
-    "openSpectral": "Abrir laboratorio espectral"
+    "openSpectral": "Abrir laboratorio espectral",
+    "viewSolar": "Sistema Solar",
+    "viewGalaxy": "Galaxias",
+    "quickTargets": "Objetivos rápidos (precargados)"
   },
   "timeExplorerPage": {
     "loadingMap": "Cargando mapa del cielo…",

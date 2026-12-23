@@ -53,7 +53,10 @@
     "journalSummary": "{selected} observations · {cutouts} cutouts · {candidates} candidates",
     "journalOpenFull": "Open research journal",
     "openExplorer": "Open time explorer",
-    "openSpectral": "Open spectral lab"
+    "openSpectral": "Open spectral lab",
+    "viewSolar": "Solar System",
+    "viewGalaxy": "Galaxies",
+    "quickTargets": "Quick targets (cached)"
   },
   "timeExplorerPage": {
     "loadingMap": "Loading sky map…",

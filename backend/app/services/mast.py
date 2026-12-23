@@ -19,9 +19,9 @@ from app.services.store import cache_get_json, cache_set_json
 MAST_API = "https://mast.stsci.edu/api/v0/invoke"
 MAST_PORTAL = "https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html"
 MISSION_KEYS = ("HST", "JWST", "ROMAN")
-MAX_ROWS = 1000
-RECENT_LIMIT = 12
-FILTERS_PER_INSTRUMENT = 10
+MAX_ROWS = 350
+RECENT_LIMIT = 10
+FILTERS_PER_INSTRUMENT = 8
 COLUMNS = ",".join(
     [
         "obs_collection", "instrument_name", "filters", "target_name", "obs_id",
@@ -197,7 +197,7 @@ def query_coverage(
             return None, False
         return rows, len(rows) >= MAX_ROWS
 
-    with ThreadPoolExecutor(max_workers=len(MISSION_KEYS)) as pool:
+    with ThreadPoolExecutor(max_workers=2) as pool:
         fetched = dict(zip(MISSION_KEYS, pool.map(run, MISSION_KEYS)))
     if all(rows is None for rows, _ in fetched.values()):
         raise CatalogUnavailable("MAST query failed")

@@ -10,7 +10,7 @@ from app.logging import get_logger
 
 log = get_logger("storage")
 
-MEMORY_CACHE_MAX_ENTRIES = 1024
+MEMORY_CACHE_MAX_ENTRIES = 256
 _memory_cache: dict[str, tuple[float, str]] = {}
 _redis_client = None
 

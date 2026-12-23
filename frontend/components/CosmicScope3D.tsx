@@ -569,15 +569,23 @@ function GalaxyScene({
 }
 
 /** Combined Solar System Scope + Milky Way / Local Group 3D explorer with fly-to zoom & luminous glow. */
-export default function CosmicScope3D() {
+export default function CosmicScope3D({
+  scale: controlledScale,
+  onScaleChange,
+}: {
+  scale?: CosmicScale;
+  onScaleChange?: (next: CosmicScale) => void;
+} = {}) {
   const t = useTranslations("cosmicScope");
   const router = useRouter();
-  const [scale, setScale] = useState<CosmicScale>("solar");
+  const [internalScale, setInternalScale] = useState<CosmicScale>("solar");
+  const scale = controlledScale ?? internalScale;
   const [playing, setPlaying] = useState(true);
   const [speed, setSpeed] = useState(1);
   const [focusId, setFocusId] = useState<string>("earth");
   const [zoomDist, setZoomDist] = useState(24);
   const [transitionSignal, setTransitionSignal] = useState(0);
+  const [simDate, setSimDate] = useState("2026-12-23");
 
   const simTimeRef = useRef(0);
   const controlsRef = useRef<OrbitControlsImpl>(null);
@@ -587,12 +595,26 @@ export default function CosmicScope3D() {
   const glowMap = useMemo(() => createGlowTexture(), []);
   useEffect(() => () => glowMap.dispose(), [glowMap]);
 
-  const handleScaleChange = (next: CosmicScale) => {
-    setScale(next);
+  useEffect(() => {
     focusRef.current = null;
     targetVec.current.set(0, 0, 0);
-    setZoomDist(next === "solar" ? 24 : 23);
+    setZoomDist(scale === "solar" ? 24 : 23);
     setTransitionSignal((s) => s + 1);
+  }, [scale]);
+
+  useEffect(() => {
+    if (!playing) return;
+    const baseMs = Date.UTC(2026, 11, 23);
+    const id = setInterval(() => {
+      const daysOffset = Math.round(simTimeRef.current * 45);
+      setSimDate(new Date(baseMs + daysOffset * 86_400_000).toISOString().slice(0, 10));
+    }, 350);
+    return () => clearInterval(id);
+  }, [playing]);
+
+  const handleScaleChange = (next: CosmicScale) => {
+    if (onScaleChange) onScaleChange(next);
+    else setInternalScale(next);
   };
 
   const handleSelectBody = (id: string, obj: THREE.Object3D | null, dist: number) => {
@@ -673,22 +695,24 @@ export default function CosmicScope3D() {
         />
       </Canvas>
 
-      {/* Top-right scale selector */}
-      <div className="absolute right-3 top-3 flex gap-1.5 rounded-lg border border-line bg-abyss/85 p-1 backdrop-blur">
-        {(["solar", "galaxy"] as const).map((s) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => handleScaleChange(s)}
-            aria-pressed={scale === s}
-            className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
-              scale === s ? "bg-pulse text-starlight" : "text-mutedstar hover:text-starlight"
-            }`}
-          >
-            {t(`scales.${s}`)}
-          </button>
-        ))}
-      </div>
+      {/* Top-right scale selector (only when uncontrolled) */}
+      {!controlledScale && (
+        <div className="absolute right-3 top-3 flex gap-1.5 rounded-lg border border-line bg-abyss/85 p-1 backdrop-blur">
+          {(["solar", "galaxy"] as const).map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => handleScaleChange(s)}
+              aria-pressed={scale === s}
+              className={`rounded px-2.5 py-1 text-xs font-semibold transition-colors ${
+                scale === s ? "bg-pulse text-starlight" : "text-mutedstar hover:text-starlight"
+              }`}
+            >
+              {t(`scales.${s}`)}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Right-side vertical zoom rail */}
       <div className="absolute right-3 top-1/2 flex -translate-y-1/2 flex-col items-center gap-2 rounded-lg border border-line bg-abyss/80 px-2 py-3 backdrop-blur">
@@ -746,6 +770,7 @@ export default function CosmicScope3D() {
             <FastForward size={13} />
           </button>
           <span className="font-mono text-[11px] text-starlight">{`${speed}x`}</span>
+          <span className="border-l border-line pl-2 font-mono text-[11px] text-gold">{simDate}</span>
         </div>
 
         <p className="truncate text-[11px] text-starlight">

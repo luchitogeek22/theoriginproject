@@ -40,7 +40,7 @@ const minutes = (seconds: number | null) => (seconds == null ? "—" : `${Math.r
  * wavelength ruler, comparison) and what each one actually observed at this position (MAST).
  * Mounted only while its panel is open, like the NEOSSat panel.
  */
-export default function MissionsPanel({ ra, dec }: { ra: number; dec: number }) {
+export default function MissionsPanel({ ra, dec, compact = false }: { ra: number; dec: number; compact?: boolean }) {
   const t = useTranslations("missionsPanel");
   const [live, setLive] = useState<Live>({ kind: "loading" });
   const [radius, setRadius] = useState(0.05);
@@ -86,8 +86,8 @@ export default function MissionsPanel({ ra, dec }: { ra: number; dec: number }) 
     <div className="space-y-5 p-3 text-xs text-mutedstar" data-testid="missions-panel">
       <p>{t("intro")}</p>
 
-      {/* Interactive Three.js 3D view (Telescope Inspector + Mirrors & FOV + LEO/L2 Orbits) */}
-      <MissionsScene3D selected={sceneSelected} onSelect={pickMission} />
+      {/* Interactive Three.js 3D view (hidden in compact sidebar to avoid duplicate WebGL canvases) */}
+      {!compact && <MissionsScene3D selected={sceneSelected} onSelect={pickMission} />}
 
       {/* Interactive telescope gallery */}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="missions-gallery">

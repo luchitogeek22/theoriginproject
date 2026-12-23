@@ -19,6 +19,19 @@ services:
         value: INFO
       - key: CORS_ORIGINS
         value: https://theoriginproject.vercel.app
+      # Free-tier 512 MB RAM guardrails (prevent OOM kills during scientific jobs)
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: MAX_CONCURRENT_JOBS
+        value: "1"
+      - key: MAX_QUEUED_JOBS
+        value: "8"
+      - key: DOWNLOAD_LIMIT_MB
+        value: "32"
+      - key: DOWNLOAD_CONCURRENCY
+        value: "1"
+      - key: IRSA_MAXREC
+        value: "250"
       # Neon PostgreSQL connection string (include ?sslmode=require).
       # Schema is created/updated automatically on startup via init_db().
       - key: DATABASE_URL
