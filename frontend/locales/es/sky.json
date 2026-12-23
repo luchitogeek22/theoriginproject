@@ -311,7 +311,9 @@
       "play": "Reproducir",
       "pause": "Pausar",
       "slower": "Más lento",
-      "faster": "Más rápido"
+      "faster": "Más rápido",
+      "resetView": "Centrar vista",
+      "zoom": "Zoom"
     },
     "bodies": {
       "sun": "Sol",

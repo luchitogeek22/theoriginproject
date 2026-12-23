@@ -311,7 +311,9 @@
       "play": "Play",
       "pause": "Pause",
       "slower": "Slower",
-      "faster": "Faster"
+      "faster": "Faster",
+      "resetView": "Reset view",
+      "zoom": "Zoom"
     },
     "bodies": {
       "sun": "Sun",
